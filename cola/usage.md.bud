@@ -1,0 +1,55 @@
+## Usage
+
+Locate a resource, load a library and look up a symbol:
+
+``` objc
+MulleBundle   *bundle;
+char          *path;
+void          *symbol;
+
+bundle = [MulleBundle mainBundle];          // exe -> <root>/share/<name>
+path   = [bundle resourcePathUTF8String];
+mulle_printf( "resources live in %s\n", path);
+
+path = [bundle pathForResourceUTF8String:"levels"
+                                  ofType:"txt"
+                             inDirectory:"data"];
+if( path)
+   mulle_printf( "level file: %s\n", path);
+
+if( [bundle loadBundle])
+{
+   symbol = [bundle lookupSymbolUTF8String:"game_main"];
+   if( symbol)
+      ((void (*)( void)) symbol)();
+   [bundle unloadBundle];
+}
+```
+
+Embed assets by appending a **stored** zip to your executable and reading
+them straight from memory:
+
+``` sh
+# build the stored archive and glue it onto the executable
+zip -0 -r assets.zip assets/
+cat mygame assets.zip > mygame.embedded
+```
+
+``` objc
+MulleBundle   *bundle;
+size_t        length;
+void          *bytes;
+
+bundle = [MulleBundle embeddedBundle];
+bytes  = [bundle dataForResourceUTF8String:"title"
+                                    ofType:"png"
+                               inDirectory:"images"
+                                    length:&length];
+if( bytes)
+   mulle_printf( "title.png is %zu bytes at %p\n", length, bytes);
+```
+
+The returned `bytes` point into the mapped archive and stay valid for the
+lifetime of the bundle. Entries are stored uncompressed (`zip -0`). To list
+your assets, add a **MANIFEST** text file to the archive and read it back with
+the same call.

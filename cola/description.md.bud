@@ -1,0 +1,3 @@
+MulleObjCBundleFoundation provides **`MulleBundle`**, which finds your
+resources, loads and unloads shared libraries, and reads assets straight out of
+a zip archive embedded in the executable.

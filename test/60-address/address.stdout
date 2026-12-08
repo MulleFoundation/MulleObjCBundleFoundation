@@ -1,0 +1,7 @@
+bundleForAddress &check: OK
+bundle has path: OK
+bundle contains address: OK
+does not contain bogus: OK
+bundleForAddress NULL: OK
+image list exists: OK
+image list non-empty: OK

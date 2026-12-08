@@ -1,0 +1,10 @@
+mainBundle: OK
+mainBundle path is absolute: OK
+executablePath exists: OK
+resourcePath exists: OK
+libc bundle created: OK
+libc loadBundle: OK
+libc isLoaded: OK
+libc strlen lookup: OK
+libc unloadBundle: OK
+libc not loaded: OK

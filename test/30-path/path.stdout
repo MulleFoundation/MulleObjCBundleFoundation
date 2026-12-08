@@ -1,0 +1,19 @@
+join a/b: OK
+join a/ + b: OK
+join a + NULL: OK
+join NULL + b: OK
+append name.ext: OK
+append name + NULL: OK
+append name + empty: OK
+append NULL + txt: OK
+delete /a/b/c: OK
+delete /a/b/: OK
+delete /a: OK
+delete a: OK
+delete NULL: OK
+delete a/b.txt: OK
+delete a/b: OK
+delete NULL ext: OK
+last /a/b/c: OK
+last c: OK
+last NULL: OK

@@ -1,0 +1,17 @@
+init NULL path: OK
+init empty path: OK
+init /tmp: OK
+path is /tmp: OK
+dir has no executable: OK
+not loaded: OK
+unload when not loaded: OK
+lookup without handle: OK
+lookup NULL name: OK
+containsAddress unset: OK
+resourcePath non-exec: OK
+pathForResource missing: OK
+pathForResource NULL name: OK
+path is copied: OK
+nonexistent load fails: OK
+nonexistent not loaded: OK
+non-dir path is executable: OK

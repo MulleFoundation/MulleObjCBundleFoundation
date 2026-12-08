@@ -1,0 +1,36 @@
+{
+   "name" : "MulleObjCBundleFoundation",
+   "version" : "0.7.56",
+   "description" : "🧳 Find resources, load libraries, read embedded zip assets",
+   "keywords" : [],
+   "license" : "UNLICENSED",
+   "repo" : "MulleFoundation/MulleObjCBundleFoundation",
+   "src" : [
+      "src/generic/import-private.h",
+      "src/generic/import.h",
+      "src/generic/include-private.h",
+      "src/generic/include.h",
+      "src/generic/MulleObjCDeps+MulleObjCBundleFoundation.h",
+      "src/generic/MulleObjCDeps+MulleObjCBundleFoundation.m",
+      "src/MulleBundle+Darwin.m",
+      "src/MulleBundle+Linux.m",
+      "src/MulleBundle+Posix.m",
+      "src/MulleBundle-Private.h",
+      "src/MulleBundle.h",
+      "src/MulleBundle.m",
+      "src/MulleObjCBundleFoundation.h",
+      "src/MulleObjCBundleFoundation.m",
+      "src/MulleZipArchive.c",
+      "src/MulleZipArchive.h",
+      "src/reflect/objc-deps.inc",
+      "src/reflect/_MulleObjCBundleFoundation-export.h",
+      "src/reflect/_MulleObjCBundleFoundation-import-private.h",
+      "src/reflect/_MulleObjCBundleFoundation-import.h",
+      "src/reflect/_MulleObjCBundleFoundation-include-private.h",
+      "src/reflect/_MulleObjCBundleFoundation-include.h",
+      "src/reflect/_MulleObjCBundleFoundation-provide.h"
+   ],
+   "dependencies" : {
+      "mulle-objc/MulleObjC": "*"
+   }
+}

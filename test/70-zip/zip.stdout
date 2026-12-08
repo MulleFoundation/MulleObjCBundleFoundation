@@ -1,0 +1,12 @@
+open zip bundle: OK
+found hero.txt: OK
+content matches: OK
+missing is NULL: OK
+open zip by fd: OK
+fd entry found: OK
+garbage is not zip: OK
+null bytes not zip: OK
+truncated not zip: OK
+open real zip: OK
+real zip entry found: OK
+real zip content: OK

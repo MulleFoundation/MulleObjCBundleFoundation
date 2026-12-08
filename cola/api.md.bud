@@ -1,0 +1,11 @@
+## API
+
+| Class / Function                   | Description
+|------------------------------------|--------------------------------------------
+| `MulleBundle`                      | Find resources, load libraries, read embedded zip assets
+| `MulleZipArchiveOpenBytes`         | Open a zip from a caller owned memory range
+| `MulleZipArchiveOpenFile`          | Open a zip by mapping a file read-only
+| `MulleZipArchiveOpenFileDescriptor`| Open a zip by mapping an open file descriptor
+| `MulleZipArchiveOpenEmbeddedInFile`| Open a zip appended to a file (e.g. the executable)
+| `MulleZipArchiveDataForPath`       | Get a pointer to a STORED entry's contents
+| `MulleZipArchiveClose`             | Close the archive and unmap it
