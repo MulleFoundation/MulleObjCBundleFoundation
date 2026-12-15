@@ -25,6 +25,10 @@ a zip archive embedded in the executable.
 | `MulleZipArchiveClose`             | Close the archive and unmap it
 
 
+## Documentation & Guides
+
+* [API Summary](asset/dox/api/toc)
+
 ## Usage
 
 Locate a resource, load a library and look up a symbol:
