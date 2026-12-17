@@ -1,8 +1,6 @@
 #import <MulleObjCBundleFoundation/MulleObjCBundleFoundation.h>
 
 #include <string.h>
-#include <sys/stat.h>
-#include <unistd.h>
 #include <stdlib.h>
 #include <stdio.h>
 
@@ -11,47 +9,6 @@ static int   check( char *label, BOOL flag)
 {
    mulle_printf( "%s: %s\n", label, flag ? "OK" : "FAIL");
    return( flag ? 0 : 1);
-}
-
-
-//
-// Creates <root>/share/demo/data.txt and <root>/share/demo/extra/info.txt
-// and returns the root (caller frees).
-//
-static void   touch( char *path)
-{
-   FILE   *fp;
-
-   fp = fopen( path, "w");
-   if( fp)
-      fclose( fp);
-}
-
-
-static char   *make_fixture( void)
-{
-   char   template[] = "/tmp/mullebundleXXXXXX";
-   char   *root;
-   char   path[ 256];
-
-   root = mkdtemp( template);
-   if( ! root)
-      return( NULL);
-   root = strdup( root);
-
-   snprintf( path, sizeof( path), "%s/share", root);
-   mkdir( path, 0755);
-   snprintf( path, sizeof( path), "%s/share/demo", root);
-   mkdir( path, 0755);
-   snprintf( path, sizeof( path), "%s/share/demo/data.txt", root);
-   touch( path);
-
-   snprintf( path, sizeof( path), "%s/share/demo/extra", root);
-   mkdir( path, 0755);
-   snprintf( path, sizeof( path), "%s/share/demo/extra/info.txt", root);
-   touch( path);
-
-   return( root);
 }
 
 
@@ -137,6 +94,10 @@ static int   test_lib_prefix( char *root)
 
 static int   test_double_load( void)
 {
+#if defined( _WIN32)
+   // no portable system DLL here, loading is covered by 20-bundle on POSIX
+   return( 0);
+#else
    MulleBundle   *libc;
    int           errors;
 
@@ -154,22 +115,29 @@ static int   test_double_load( void)
    errors += check( "unload again NO", [libc unloadBundle] == NO);
 
    return( errors);
+#endif
 }
 
 
 int   main( int argc, char *argv[])
 {
-   char   *root;
-   int    errors;
+   MulleBundle   *mainBundle;
+   char          *root;
+   int           errors;
 
    errors = 0;
 
-   root = make_fixture();
+   //
+   // The fixture is checked in as <root>/share/demo/data.txt and
+   // <root>/share/demo/extra/info.txt, where <root> is the directory of this
+   // executable. That works on all platforms without mkdtemp/mkdir.
+   //
+   mainBundle = [MulleBundle mainBundle];
+   root       = [mainBundle pathUTF8String];
    if( root)
    {
       errors += test_resource_lookup( root);
       errors += test_lib_prefix( root);
-      free( root);
    }
    else
       mulle_printf( "fixture: SKIP\n");

@@ -40,6 +40,10 @@
 
 #include "include.h"
 
+// MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL expands to MULLE_C_GLOBAL, which this
+// plain C header can not get through the ObjC include chain.
+#include <mulle-c11/mulle-c11-feature.h>
+
 
 //
 // A minimal, dependency free zip reader. Only STORED (uncompressed) entries
@@ -50,11 +54,15 @@ struct MulleZipArchive;
 
 
 // open from an already-mapped/caller-owned memory range (not freed on close)
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 struct MulleZipArchive    *MulleZipArchiveOpenBytes( void *bytes, size_t length);
 // open by mapping the file at `path` read-only
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 struct MulleZipArchive    *MulleZipArchiveOpenFile( char *path);
 // open by mapping an already open file descriptor (descriptor stays open)
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 struct MulleZipArchive    *MulleZipArchiveOpenFileDescriptor( int fd);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 void   MulleZipArchiveClose( struct MulleZipArchive *archive);
 
 
@@ -63,6 +71,7 @@ void   MulleZipArchiveClose( struct MulleZipArchive *archive);
 // NULL if not found / not stored. *length (if non-NULL) receives the size.
 // The pointer stays valid as long as the archive is open.
 //
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 void   *MulleZipArchiveDataForPath( struct MulleZipArchive *archive,
                                     char *path,
                                     size_t *length);
@@ -72,6 +81,7 @@ void   *MulleZipArchiveDataForPath( struct MulleZipArchive *archive,
 // Locate a zip archive appended to the given file (e.g. the running
 // executable) and map it. Returns NULL if no valid archive is found.
 //
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 struct MulleZipArchive    *MulleZipArchiveOpenEmbeddedInFile( char *path);
 
 #endif

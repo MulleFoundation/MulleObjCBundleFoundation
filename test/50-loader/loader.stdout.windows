@@ -1,0 +1,5 @@
+resourcePath layout: OK
+pathForResource top: OK
+pathForResource subdir: OK
+pathForResource wrong type: OK
+lib prefix resourcePath: OK

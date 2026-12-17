@@ -79,13 +79,20 @@ static inline char   *MulleBundleOwnedStrdupUTF8String( char *s)
 
 
 // Shared path helpers (autoreleased results)
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 char   *MulleBundlePathJoinUTF8String( char *a, char *b);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 char   *MulleBundlePathAppendExtensionUTF8String( char *name, char *extension);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 char   *MulleBundlePathDeleteLastComponentUTF8String( char *path);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 char   *MulleBundlePathDeleteExtensionUTF8String( char *path);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 char   *MulleBundlePathLastComponentUTF8String( char *path);
 
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 BOOL   MulleBundleIsDirectory( char *path);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 BOOL   MulleBundleIsReadableFile( char *path);
 
 
@@ -108,7 +115,9 @@ struct _MulleBundleImage
 // Returns NULL if enumeration is not supported on this platform.
 // Free with MulleBundleFreeLoadedImageList.
 //
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 struct _MulleBundleImage   *MulleBundleCopyLoadedImageList( void);
+MULLE_OBJC_BUNDLE_FOUNDATION_GLOBAL
 void   MulleBundleFreeLoadedImageList( struct _MulleBundleImage *images);
 
 

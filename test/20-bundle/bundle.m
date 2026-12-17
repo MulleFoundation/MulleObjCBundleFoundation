@@ -11,6 +11,26 @@ static int   check( char *label, BOOL flag)
 }
 
 
+//
+// MulleBundle stores paths with '/' separators on all platforms, but an
+// absolute Windows path still starts with a drive letter.
+//
+static BOOL   is_absolute_path( char *path)
+{
+   if( ! path)
+      return( NO);
+
+#if defined( _WIN32)
+   if( (path[ 0] >= 'A' && path[ 0] <= 'Z') ||
+       (path[ 0] >= 'a' && path[ 0] <= 'z'))
+      return( path[ 1] == ':' && (path[ 2] == '/' || path[ 2] == '\\'));
+   return( NO);
+#else
+   return( path[ 0] == '/');
+#endif
+}
+
+
 int   main( int argc, char *argv[])
 {
    MulleBundle   *bundle;
@@ -25,7 +45,7 @@ int   main( int argc, char *argv[])
    errors += check( "mainBundle", bundle != nil);
 
    path = [bundle pathUTF8String];
-   errors += check( "mainBundle path is absolute", path && path[ 0] == '/');
+   errors += check( "mainBundle path is absolute", is_absolute_path( path));
 
    path = [bundle executablePathUTF8String];
    errors += check( "executablePath exists", path != NULL);

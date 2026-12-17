@@ -1,0 +1,4 @@
+mainBundle: OK
+mainBundle path is absolute: OK
+executablePath exists: OK
+resourcePath exists: OK

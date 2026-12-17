@@ -14,6 +14,7 @@ set( SOURCES
 src/MulleBundle+Darwin.m
 src/MulleBundle+Linux.m
 src/MulleBundle+Posix.m
+src/MulleBundle+Windows.m
 src/MulleBundle.m
 src/MulleObjCBundleFoundation.m
 src/MulleZipArchive.c

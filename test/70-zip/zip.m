@@ -188,29 +188,29 @@ int   main( int argc, char *argv[])
    }
 
    //
-   // Second case: a real zip produced by the Info-ZIP `zip` tool (if
-   // available). Confirms compatibility with standard tooling, not just our
-   // handcrafted layout.
+   // Second case: a real zip produced by the Info-ZIP `zip` tool (checked in
+   // as real.zip). Confirms compatibility with standard tooling, not just our
+   // handcrafted layout. Generating it with system() would tie the test to a
+   // POSIX shell, so the artifact is committed instead.
    //
-   if( system( "command -v zip >/dev/null 2>&1") == 0)
    {
-      if( system( "rm -rf /tmp/mz && mkdir -p /tmp/mz/data "
-                  "&& echo REALCONTENT > /tmp/mz/data/real.txt "
-                  "&& cd /tmp/mz && zip -0 -q real.zip data/real.txt") == 0)
+      char   realPath[ 512];
+      char   *root;
+
+      root = [[MulleBundle mainBundle] pathUTF8String];
+      snprintf( realPath, sizeof( realPath), "%s/real.zip", root ? root : ".");
+
+      bundle = [[[MulleBundle alloc] initWithZipPathUTF8String:realPath] autorelease];
+      errors += check( "open real zip", bundle != nil);
+      if( bundle)
       {
-         bundle = [[[MulleBundle alloc] initWithZipPathUTF8String:"/tmp/mz/real.zip"] autorelease];
-         errors += check( "open real zip", bundle != nil);
-         if( bundle)
-         {
-            data = [bundle dataForResourceUTF8String:"real"
-                                               ofType:"txt"
-                                          inDirectory:"data"
-                                               length:&len];
-            errors += check( "real zip entry found", data != NULL && len == 12);
-            if( data)
-               errors += check( "real zip content", memcmp( data, "REALCONTENT\n", 12) == 0);
-         }
-         system( "rm -rf /tmp/mz");
+         data = [bundle dataForResourceUTF8String:"real"
+                                            ofType:"txt"
+                                       inDirectory:"data"
+                                            length:&len];
+         errors += check( "real zip entry found", data != NULL && len == 12);
+         if( data)
+            errors += check( "real zip content", memcmp( data, "REALCONTENT\n", 12) == 0);
       }
    }
 

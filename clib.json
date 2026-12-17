@@ -1,6 +1,6 @@
 {
    "name" : "MulleObjCBundleFoundation",
-   "version" : "0.7.56",
+   "version" : "0.7.57",
    "description" : "🧳 Find resources, load libraries, read embedded zip assets",
    "keywords" : [],
    "license" : "UNLICENSED",
@@ -15,6 +15,7 @@
       "src/MulleBundle+Darwin.m",
       "src/MulleBundle+Linux.m",
       "src/MulleBundle+Posix.m",
+      "src/MulleBundle+Windows.m",
       "src/MulleBundle-Private.h",
       "src/MulleBundle.h",
       "src/MulleBundle.m",

@@ -7,7 +7,7 @@
  *
  *  version:  major, minor, patch
  */
-#define MULLE_OBJC_BUNDLE_FOUNDATION_VERSION  ((0UL << 20) | (7 << 8) | 56)
+#define MULLE_OBJC_BUNDLE_FOUNDATION_VERSION  ((0UL << 20) | (7 << 8) | 57)
 
 
 static inline unsigned int   MulleObjCBundleFoundation_get_version_major( void)
